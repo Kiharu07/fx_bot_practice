@@ -4,22 +4,33 @@ import pandas as pd
 #import matplotlib.pyplot as plt
 
 #定数置き場：開発途中でconfig.yamlに移します。
-INTERVAL = 10 #データ取得間隔（秒）
+BACKTEST = 1 #バックテストモード(可読性のために定数化)
+REALTRADE = 2 #リアルタイム取引モード(可読性のために定数化)
+
+INTERVAL = 2 #データ取得間隔（秒） 
 STREAM_LENGTH = 15 #streamの長さ
 MA_SHORT_WIDTH = 5 #短期移動平均線計算時に使うデータのリスト幅
 MA_LONG_WIDTH = 10 #長期移動平均線計算時に使うデータのリスト幅
 BB_WIDTH = 10 #ボリンジャーバンド計算時に使うデータのリスト幅
 EXTREMUM_WIDTH = 2 #極値判定時に使うデータのリスト幅。左右です。左2個右2個「〇〇〇今〇〇〇」というデータで。
+ROUND_NUM = 5 #四捨五入する桁数
 
-SELL_BORDER = 70 #sell_pointと比べて売判断する閾値
-BUY_BORDER = 70 #buy_pointと比べて買判断する閾値
+SELL_BORDER = 9 #sell_pointと比べて売判断する閾値
+SELL_STOP_BORDER = 9 #sell_stop_pointと比べて取引終了判断する閾値
 
 GOLDEN_CROSS = 1 #ゴールデンクロスのフラッグ
 DEAD_CROSS = -1 #デッドクロスのフラッグ
 
+#ストラテジー重み格納庫：こちらも開発途中でconfig.yamlに移します。
+WEIGHT_MA_LONG_OVER_SHORT = 10 #長期移動平均線が短期移動平均線を上回っているかどうかの重み
+WEIGHT_BREAK_BB_UP = 10 #ボリンジャーバンドの+2σを3回連続で上回ったかどうかの重み
+WEIGHT_BREAK_BB_DOWN = 10 #ボリンジャーバンドの-2σを3回連続で下回ったかどうかの重み
 
+
+"""便利関数"""
 
 """オートメーション"""
+
 
 
 """ダミーデータ（開発用）"""
